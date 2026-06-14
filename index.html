@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Bank - Online Banking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #0066cc;
+            --accent-color: #ffcc00;
+            --light-bg: #f8f9fa;
+            --dark-text: #333333;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+        
+        .sidebar {
+            background-color: white;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            padding-top: 20px;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .card {
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 600;
+            padding: 15px 20px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            color: var(--dark-text);
+            padding: 10px 20px;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+        
+        .nav-link i {
+            width: 25px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        .transaction-item {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-details {
+            display: flex;
+            align-items: center;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .transaction-icon.income {
+            background-color: var(--success-color);
+        }
+        
+        .transaction-icon.expense {
+            background-color: var(--danger-color);
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .transaction-amount.income {
+            color: var(--success-color);
+        }
+        
+        .transaction-amount.expense {
+            color: var(--danger-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .account-info {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-action-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: white;
+            border: 1px solid #e9ecef;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: var(--light-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quick-action-btn i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .notification-badge {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .tab-content {
+            padding-top: 20px;
+        }
+        
+        .chart-container {
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+            
+            .balance-amount {
+                font-size: 2rem;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fas fa-university me-2"></i>Liberty Bank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-bell"></i> Notifications <span class="notification-badge">3</span></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> David Carter
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2"></i> Profile Settings</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-shield-alt me-2"></i> Security</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Sign Out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard" data-bs-toggle="tab">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accounts" data-bs-toggle="tab">
+                            <i class="fas fa-wallet"></i> Accounts
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#transactions" data-bs-toggle="tab">
+                            <i class="fas fa-exchange-alt"></i> Transactions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#transfer" data-bs-toggle="tab">
+                            <i class="fas fa-paper-plane"></i> Transfer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#payments" data-bs-toggle="tab">
+                            <i class="fas fa-credit-card"></i> Payments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#investments" data-bs-toggle="tab">
+                            <i class="fas fa-chart-line"></i> Investments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#loans" data-bs-toggle="tab">
+                            <i class="fas fa-hand-holding-usd"></i> Loans
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#documents" data-bs-toggle="tab">
+                            <i class="fas fa-file-alt"></i> Documents
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#support" data-bs-toggle="tab">
+                            <i class="fas fa-headset"></i> Support
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="tab-content">
+                    <!-- Dashboard Tab -->
+                    <div class="tab-pane fade show active" id="dashboard">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Welcome back, David</h2>
+                            <div class="d-flex align-items-center">
+                                <span class="me-3">Last login: June 14, 2026 at 10:32 AM</span>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-sync-alt me-1"></i> Refresh</button>
+                            </div>
+                        </div>
+
+                        <!-- Balance Card -->
+                        <div class="balance-card mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <p class="mb-1">Total Balance</p>
+                                    <h2 class="balance-amount">$2,045,832.51</h2>
+                                    <p class="mb-0">Available: $2,045,832.51</p>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <button class="btn btn-light btn-lg"><i class="fas fa-download me-2"></i> Download Statement</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <div class="quick-action-btn" onclick="switchTab('transfer')">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Transfer Money</span>
+                            </div>
+                            <div class="quick-action-btn" onclick="switchTab('payments')">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Pay Bills</span>
+                            </div>
+                            <div class="quick-action-btn" onclick="switchTab('accounts')">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Open Account</span>
+                            </div>
+                            <div class="quick-action-btn" onclick="switchTab('investments')">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Investments</span>
+                            </div>
+                        </div>
+
+                        <!-- Account Overview -->
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Checking Account</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <div>
+                                                <p class="text-muted mb-1">Account Number</p>
+                                                <p class="fw-bold">****4582</p>
+                                            </div>
+                                            <div class="text-end">
+                                                <p class="text-muted mb-1">Balance</p>
+                                                <p class="fw-bold">$1,245,832.51</p>
+                                            </div>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 6px;">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 62%;" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">62% of total balance</small>
+                                            <a href="#" class="text-decoration-none">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Savings Account</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <div>
+                                                <p class="text-muted mb-1">Account Number</p>
+                                                <p class="fw-bold">****7829</p>
+                                            </div>
+                                            <div class="text-end">
+                                                <p class="text-muted mb-1">Balance</p>
+                                                <p class="fw-bold">$800,000.00</p>
+                                            </div>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 6px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 39%;" aria-valuenow="39" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">39% of total balance</small>
+                                            <a href="#" class="text-decoration-none">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Recent Transactions</h5>
+                                <a href="#" onclick="switchTab('transactions')" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div class="transaction-icon income">
+                                            <i class="fas fa-arrow-down"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 fw-bold">Salary Deposit</p>
+                                            <small class="text-muted">June 10, 2026 • Carter Enterprises Inc.</small>
+                                        </div>
+                                    </div>
+                                    <div class="transaction-amount income">+$15,000.00</div>
+                                </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div class="transaction-icon expense">
+                                            <i class="fas fa-home"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 fw-bold">Mortgage Payment</p>
+                                            <small class="text-muted">June 5, 2026 • Wells Fargo Mortgage</small>
+                                        </div>
+                                    </div>
+                                    <div class="transaction-amount expense">-$4,825.00</div>
+                                </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div class="transaction-icon expense">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 fw-bold">Online Purchase</p>
+                                            <small class="text-muted">June 3, 2026 • Amazon.com</small>
+                                        </div>
+                                    </div>
+                                    <div class="transaction-amount expense">-$1,247.63</div>
+                                </div>
+                                <div class="transaction-item">
+                                    <div class="transaction-details">
+                                        <div class="transaction-icon income">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 fw-bold">Investment Return</p>
+                                            <small class="text-muted">June 1, 2026 • Vanguard Index Fund</small>
+                                        </div>
+                                    </div>
+                                    <div class="transaction-amount income">+$8,432.17</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accounts Tab -->
+                    <div class="tab-pane fade" id="accounts">
+                        <h2 class="mb-4">Accounts</h2>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">My Accounts</h5>
+                                <button class="btn btn-sm btn-primary"><i class="fas fa-plus me-1"></i> Open New Account</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Account Type</th>
+                                                <th>Account Number</th>
+                                                <th>Balance</th>
+                                                <th>Available</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><i class="fas fa-wallet me-2 text-primary"></i> Checking</td>
+                                                <td>****4582</td>
+                                                <td>$1,245,832.51</td>
+                                                <td>$1,245,832.51</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">Details</button>
+                                                    <button class="btn btn-sm btn-outline-secondary">Transfer</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><i class="fas fa-piggy-bank me-2 text-success"></i> Savings</td>
+                                                <td>****7829</td>
+                                                <td>$800,000.00</td>
+                                                <td>$800,000.00</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">Details</button>
+                                                    <button class="btn btn-sm btn-outline-secondary">Transfer</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Tab -->
+                    <div class="tab-pane fade" id="transactions">
+                        <h2 class="mb-4">Transactions</h2>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Transaction History</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="accountFilter">Account</label>
+                                            <select class="form-select" id="accountFilter">
+                                                <option selected>All Accounts</option>
+                                                <option>Checking - ****4582</option>
+                                                <option>Savings - ****7829</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="transactionType">Transaction Type</label>
+                                            <select class="form-select" id="transactionType">
+                                                <option selected>All Types</option>
+                                                <option>Deposits</option>
+                                                <option>Withdrawals</option>
+                                                <option>Transfers</option>
+                                                <option>Payments</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="dateRange">Date Range</label>
+                                            <select class="form-select" id="dateRange">
+                                                <option selected>Last 30 Days</option>
+                                                <option>Last 3 Months</option>
+                                                <option>Last 6 Months</option>
+                                                <option>Last Year</option>
+                                                <option>Custom Range</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Description</th>
+                                                <th>Category</th>
+                                                <th>Account</th>
+                                                <th>Amount</th>
+                                                <th>Balance</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Jun 10, 2026</td>
+                                                <td>Salary Deposit</td>
+                                                <td><span class="badge bg-primary">Income</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-success fw-bold">+$15,000.00</td>
+                                                <td>$1,245,832.51</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jun 5, 2026</td>
+                                                <td>Mortgage Payment</td>
+                                                <td><span class="badge bg-danger">Housing</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$4,825.00</td>
+                                                <td>$1,230,832.51</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jun 3, 2026</td>
+                                                <td>Online Purchase</td>
+                                                <td><span class="badge bg-warning">Shopping</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$1,247.63</td>
+                                                <td>$1,235,657.51</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Jun 1, 2026</td>
+                                                <td>Investment Return</td>
+                                                <td><span class="badge bg-primary">Investment</span></td>
+                                                <td>Savings</td>
+                                                <td class="text-success fw-bold">+$8,432.17</td>
+                                                <td>$800,000.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 28, 2026</td>
+                                                <td>Restaurant</td>
+                                                <td><span class="badge bg-warning">Dining</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$185.50</td>
+                                                <td>$1,236,905.14</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 25, 2026</td>
+                                                <td>Electric Bill</td>
+                                                <td><span class="badge bg-warning">Utilities</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$242.80</td>
+                                                <td>$1,237,090.64</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 20, 2026</td>
+                                                <td>Transfer to Savings</td>
+                                                <td><span class="badge bg-info">Transfer</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$10,000.00</td>
+                                                <td>$1,237,333.44</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 20, 2026</td>
+                                                <td>Transfer from Checking</td>
+                                                <td><span class="badge bg-info">Transfer</span></td>
+                                                <td>Savings</td>
+                                                <td class="text-success fw-bold">+$10,000.00</td>
+                                                <td>$791,567.83</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 15, 2026</td>
+                                                <td>Grocery Store</td>
+                                                <td><span class="badge bg-warning">Groceries</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-danger fw-bold">-$324.67</td>
+                                                <td>$1,247,333.44</td>
+                                            </tr>
+                                            <tr>
+                                                <td>May 10, 2026</td>
+                                                <td>Salary Deposit</td>
+                                                <td><span class="badge bg-primary">Income</span></td>
+                                                <td>Checking</td>
+                                                <td class="text-success fw-bold">+$15,000.00</td>
+                                                <td>$1,247,658.11</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination justify-content-center">
+                                        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Tab -->
+                    <div class="tab-pane fade" id="transfer">
+                        <h2 class="mb-4">Transfer Money</h2>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <ul class="nav nav-tabs mb-4" id="transferTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="between-accounts-tab" data-bs-toggle="tab" data-bs-target="#between-accounts" type="button" role="tab">Between My Accounts</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="external-transfer-tab" data-bs-toggle="tab" data-bs-target="#external-transfer" type="button" role="tab">To Someone Else</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="international-tab" data-bs-toggle="tab" data-bs-target="#international" type="button" role="tab">International Transfer</button>
+                                    </li>
+                                </ul>
+                                
+                                <div class="tab-content" id="transferTabContent">
+                                    <div class="tab-pane fade show active" id="between-accounts" role="tabpanel">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="fromAccount" class="form-label">From Account</label>
+                                                    <select class="form-select" id="fromAccount">
+                                                        <option selected>Checking - ****4582 ($1,245,832.51)</option>
+                                                        <option>Savings - ****7829 ($800,000.00)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="toAccount" class="form-label">To Account</label>
+                                                    <select class="form-select" id="toAccount">
+                                                        <option selected>Savings - ****7829 ($800,000.00)</option>
+                                                        <option>Checking - ****4582 ($1,245,832.51)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="transferAmount" class="form-label">Amount</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="text" class="form-control" id="transferAmount" placeholder="0.00">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="transferMemo" class="form-label">Memo (Optional)</label>
+                                                <textarea class="form-control" id="transferMemo" rows="3"></textarea>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                                                <button type="button" class="btn btn-primary">Continue</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="tab-pane fade" id="external-transfer" role="tabpanel">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="fromAccountExternal" class="form-label">From Account</label>
+                                                    <select class="form-select" id="fromAccountExternal">
+                                                        <option selected>Checking - ****4582 ($1,245,832.51)</option>
+                                                        <option>Savings - ****7829 ($800,000.00)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="recipientAccount" class="form-label">Recipient Account Number</label>
+                                                    <input type="text" class="form-control" id="recipientAccount" placeholder="Account Number">
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="recipientRouting" class="form-label">Routing Number</label>
+                                                    <input type="text" class="form-control" id="recipientRouting" placeholder="Routing Number">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="recipientName" class="form-label">Recipient Name</label>
+                                                    <input type="text" class="form-control" id="recipientName" placeholder="Full Name">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="transferAmountExternal" class="form-label">Amount</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="text" class="form-control" id="transferAmountExternal" placeholder="0.00">
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                                                <button type="button" class="btn btn-primary">Continue</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="tab-pane fade" id="international" role="tabpanel">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="fromAccountIntl" class="form-label">From Account</label>
+                                                    <select class="form-select" id="fromAccountIntl">
+                                                        <option selected>Checking - ****4582 ($1,245,832.51)</option>
+                                                        <option>Savings - ****7829 ($800,000.00)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="recipientCountry" class="form-label">Recipient Country</label>
+                                                    <select class="form-select" id="recipientCountry">
+                                                        <option selected>Canada</option>
+                                                        <option>Mexico</option>
+                                                        <option>United Kingdom</option>
+                                                        <option>Germany</option>
+                                                        <option>France</option>
+                                                        <option>Japan</option>
+                                                        <option>China</option>
+                                                        <option>Australia</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="recipientAccountIntl" class="form-label">Recipient Account Number / IBAN</label>
+                                                    <input type="text" class="form-control" id="recipientAccountIntl" placeholder="Account Number / IBAN">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="swiftCode" class="form-label">SWIFT/BIC Code</label>
+                                                    <input type="text" class="form-control" id="swiftCode" placeholder="SWIFT/BIC Code">
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label for="recipientNameIntl" class="form-label">Recipient Name</label>
+                                                    <input type="text" class="form-control" id="recipientNameIntl" placeholder="Full Name">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="recipientBank" class="form-label">Recipient Bank Name</label>
+                                                    <input type="text" class="form-control" id="recipientBank" placeholder="Bank Name">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="transferAmountIntl" class="form-label">Amount (USD)</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="text" class="form-control" id="transferAmountIntl" placeholder="0.00">
+                                                </div>
+                                                <small class="text-muted">Exchange rate and fees will be calculated on the next screen</small>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                                                <button type="button" class="btn btn-primary">Continue</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payments Tab -->
+                    <div class="tab-pane fade" id="payments">
+                        <h2 class="mb-4">Payments</h2>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Bill Pay</h5>
+                                <button class="btn btn-sm btn-primary"><i class="fas fa-plus me-1"></i> Add Payee</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Payee</th>
+                                                <th>Account</th>
+                                                <th>Amount</th>
+                                                <th>Due Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Wells Fargo Mortgage</td>
+                                                <td>Checking - ****4582</td>
+                                                <td>$4,825.00</td>
+                                                <td>Jul 5, 2026</td>
+                                                <td><span class="badge bg-warning">Scheduled</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Con Edison</td>
+                                                <td>Checking - ****4582</td>
+                                                <td>$242.80</td>
+                                                <td>Jul 15, 2026</td>
+                                                <td><span class="badge bg-warning">Scheduled</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Verizon Wireless</td>
+                                                <td>Checking - ****4582</td>
+                                                <td>$125.00</td>
+                                                <td>Jul 20, 2026</td>
+                                                <td><span class="badge bg-warning">Scheduled</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">Edit</button>
+                                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investments Tab -->
+                    <div class="tab-pane fade" id="investments">
+                        <h2 class="mb-4">Investments</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Portfolio Summary</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Total Value</span>
+                                                <span class="fw-bold">$1,245,832.51</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span>Today's Change</span>
+                                                <span class="text-success">+$3,245.67 (+0.26%)</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Return</span>
+                                                <span class="text-success">+$145,832.51 (+13.25%)</span>
+                                            </div>
+                                        </div>
+                                        <div class="chart-container">
+                                            <canvas id="investmentChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Holdings</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Symbol</th>
+                                                        <th>Name</th>
+                                                        <th>Shares</th>
+                                                        <th>Value</th>
+                                                        <th>Change</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>VOO</td>
+                                                        <td>Vanguard S&P 500 ETF</td>
+                                                        <td>1,250</td>
+                                                        <td>$525,000.00</td>
+                                                        <td class="text-success">+0.42%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>AAPL</td>
+                                                        <td>Apple Inc.</td>
+                                                        <td>500</td>
+                                                        <td>$95,000.00</td>
+                                                        <td class="text-danger">-0.15%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>MSFT</td>
+                                                        <td>Microsoft Corp.</td>
+                                                        <td>300</td>
+                                                        <td>$105,000.00</td>
+                                                        <td class="text-success">+0.78%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>AMZN</td>
+                                                        <td>Amazon.com Inc.</td>
+                                                        <td>400</td>
+                                                        <td>$60,000.00</td>
+                                                        <td class="text-success">+0.32%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>VTI</td>
+                                                        <td>Vanguard Total Stock Market ETF</td>
+                                                        <td>1,000</td>
+                                                        <td>$245,000.00</td>
+                                                        <td class="text-success">+0.25%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loans Tab -->
+                    <div class="tab-pane fade" id="loans">
+                        <h2 class="mb-4">Loans</h2>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">My Loans</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                                    <div>
+                                                        <h6 class="card-title">Home Mortgage</h6>
+                                                        <p class="text-muted">Loan # ****8421</p>
+                                                    </div>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Original Amount</span>
+                                                        <span>$850,000.00</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Current Balance</span>
+                                                        <span class="fw-bold">$725,432.18</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Interest Rate</span>
+                                                        <span>3.25%</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Monthly Payment</span>
+                                                        <span>$4,825.00</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Next Payment Due</span>
+                                                        <span>Jul 5, 2026</span>
+                                                    </div>
+                                                </div>
+                                                <div class="progress mb-3" style="height: 6px;">
+                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 15%;" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                                <small class="text-muted">15% paid off</small>
+                                                <div class="mt-3">
+                                                    <button class="btn btn-sm btn-primary w-100">Make Payment</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                                    <div>
+                                                        <h6 class="card-title">Auto Loan</h6>
+                                                        <p class="text-muted">Loan # ****3928</p>
+                                                    </div>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Original Amount</span>
+                                                        <span>$65,000.00</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Current Balance</span>
+                                                        <span class="fw-bold">$42,185.32</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Interest Rate</span>
+                                                        <span>2.99%</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span>Monthly Payment</span>
+                                                        <span>$925.00</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Next Payment Due</span>
+                                                        <span>Jul 15, 2026</span>
+                                                    </div>
+                                                </div>
+                                                <div class="progress mb-3" style="height: 6px;">
+                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 35%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                                <small class="text-muted">35% paid off</small>
+                                                <div class="mt-3">
+                                                    <button class="btn btn-sm btn-primary w-100">Make Payment</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade" id="documents">
+                        <h2 class="mb-4">Documents</h2>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Document Center</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Document Name</th>
+                                                <th>Type</th>
+                                                <th>Date</th>
+                                                <th>Size</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>2026 May Statement</td>
+                                                <td><span class="badge bg-primary">Statement</span></td>
+                                                <td>Jun 1, 2026</td>
+                                                <td>245 KB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2026 April Statement</td>
+                                                <td><span class="badge bg-primary">Statement</span></td>
+                                                <td>May 1, 2026</td>
+                                                <td>238 KB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025 Tax Documents</td>
+                                                <td><span class="badge bg-success">Tax</span></td>
+                                                <td>Jan 31, 2026</td>
+                                                <td>1.2 MB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mortgage Agreement</td>
+                                                <td><span class="badge bg-warning">Contract</span></td>
+                                                <td>Dec 15, 2023</td>
+                                                <td>3.5 MB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Account Opening Agreement</td>
+                                                <td><span class="badge bg-warning">Contract</span></td>
+                                                <td>Jan 10, 2020</td>
+                                                <td>856 KB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                                    <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support Tab -->
+                    <div class="tab-pane fade" id="support">
+                        <h2 class="mb-4">Support</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Contact Us</h5>
+                                        <div class="mb-3">
+                                            <p><i class="fas fa-phone me-2"></i> 1-800-555-2368</p>
+                                            <p><i class="fas fa-envelope me-2"></i> support@libertybank.com</p>
+                                            <p><i class="fas fa-comments me-2"></i> Live Chat (Available 24/7)</p>
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-primary">Start Live Chat</button>
+                                            <button class="btn btn-outline-primary">Schedule a Call</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Frequently Asked Questions</h5>
+                                        <div class="accordion" id="faqAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingOne">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                                        How do I reset my password?
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                                    <div class="accordion-body">
+                                                        To reset your password, click on the "Forgot Password" link on the login page and follow the instructions.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingTwo">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                                        How do I set up automatic payments?
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                                    <div class="accordion-body">
+                                                        Navigate to the "Payments" tab, click "Add Payee," and then set up recurring payments for your bills.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingThree">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                                        What are the wire transfer fees?
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                                    <div class="accordion-body">
+                                                        Domestic wire transfers are $25, and international wire transfers are $45. These fees may be waived for premium account holders.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Liberty Bank</h5>
+                    <p>Member FDIC • Equal Housing Lender</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-white">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>1-800-555-2368<br>
+                    support@libertybank.com</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p>&copy; 2026 Liberty Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Function to switch tabs programmatically
+        function switchTab(tabId) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to the clicked nav link
+            document.querySelector(`[href="#${tabId}"]`).classList.add('active');
+            
+            // Remove active class from all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('show', 'active');
+            });
+            
+            // Add active class to the target tab pane
+            document.getElementById(tabId).classList.add('show', 'active');
+        }
+        
+        // Initialize investment chart
+        const ctx = document.getElementById('investmentChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Stocks', 'Bonds', 'Real Estate', 'Commodities', 'Cash'],
+                    datasets: [{
+                        data: [45, 20, 15, 10, 10],
+                        backgroundColor: [
+                            '#0066cc',
+                            '#28a745',
+                            '#ffcc00',
+                            '#dc3545',
+                            '#6c757d'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update last login time
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+            const lastLoginElements = document.querySelectorAll('.last-login');
+            lastLoginElements.forEach(el => {
+                el.textContent = `Last login: ${timeString}`;
+            });
+        }, 60000); // Update every minute
+    </script>
+</body>
+</html>
